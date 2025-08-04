@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인터파크</title>
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.6.0.min.js"></script>
+    
+
+<style>
+    *{margin: 0; padding: 0; font-family: "Noto Sans KR", "NanumGothic", "Nanum Gothic", "Malgun Gothic", "Apple SD Gothic Neo", dotum, sans-serif;}
+    ul,li,ol{list-style-type: none; }
+    a{text-decoration: none;}
+    .wrap{width: 100vw; height: auto;}
+
+
+    .login{width: 100%; height: 30px; background-color: rgb(238, 238, 238);}
+    .loginbox{width: 1100px; height: 100%;  margin: 0 auto;}
+    .loginbox1{width: 400px; height: 100%;  float: left; }
+    .loginbox1 li{display: inline-block; padding: 0 10px 0 10px; }
+    .loginbox1 li a{text-decoration: none; color: black; font-size: 12px;}
+    .loginbox2{width: 500px; height: 100%;  float: right; text-align: center; }
+    .loginbox2 li{display: inline-block; padding: 0 5px 0 5px; }
+    .loginbox2 li a{ color: black; font-size: 12px;}
+    .mypage{position: relative; top: 0; left: 0;}
+    .mypageinbox{width: 100px; position: absolute; left: -15px; display: none;  background-color: white; border: 1px solid black;}
+    .mypageinbox li{display: block;}
+    
+    .logo{width: 100%; height: 100px; background-color: white;}
+    .logobox{width: 1100px; height: 100%;  margin: 0 auto; display: flex; flex-wrap: wrap;}
+    .logoimg{width: 20%; height: 100%;  display: flex; flex-wrap: wrap; align-content: center;}
+    .logoimg img{width: 100%; height: 50%;}
+    .logosearch{width: 60%; height: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;}
+    .logosearch2{width: 500px; height: 50px; border-bottom: 2px solid salmon ;
+     border-top: transparent; border-left: transparent; border-right: transparent; font-size: 20px;}
+    .logoex{width: 20%; height: 100%;  display: flex; flex-wrap: wrap; align-content: center;}
+    .logoex img{width: 100%; height: 80%;}
+
+    .menu{width: 100%; height: 50px; background-color: tomato; }
+    .menubox{width: 1100px; height: 100%;  margin: 0 auto; display: flex; justify-content: space-between;}
+    .menubox1{width: 40%; height: 100%; ; display: flex; flex-wrap: wrap; justify-content: space-around; align-content: center;}
+    .menubox1 li{display: inline-block;}
+    .menubox1 li a{color: white;}
+    .menubox2{width: 50%; height: 100%; display: flex; flex-wrap: wrap; justify-content: space-around; align-content: center;}
+    .menubox2 li{display: inline-block;}
+    .menubox2 li a{color: yellow;}
+
+    .menuline{width: 100%; height: 20px; background-color: white;}
+    .menulineinbox{width: 1100px; height: 20px; margin: 0 auto;}
+    .menulineinbox li{display: inline-block;}
+    .menulineinbox li a{font-size: 12px; color: #a9a9a9;}
+    .menuline1{position: relative;}
+    .menuline2{position: absolute; font-size: 15px; color: black; display: none; box-sizing: border-box;}
+ 
+    .intro{width: 100%; height: 500px; }
+    .introbox{width: 1100px; height: 100%;  margin: 0 auto; display: flex; flex-wrap: wrap;}
+    .introbox1{width: 100%; height: 20%;  border-top: 1px solid rgb(238, 238, 238); border-bottom: 2px solid #eee; display: flex; flex-wrap: wrap; align-content: center;}
+    .introbox2{width: 100%; height: 80%;  display: flex; flex-wrap: wrap; }
+    .introbox21{width: 30%; height: 100%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center;}
+    .introbox21 img{width: 70%; height: 80%;}
+    .introbox22{width: 70%; height: 100%; }
+    .introbox22 td{padding: 10px; font-size: 13px;}
+    .month{width: 100%; padding: 20px 20px; background-color: #7dcbf9; color: #fff; text-align: center; font-size: 13px;}
+    .month span{color: #e8fb00;}
+    .button button:nth-of-type(1){padding: 10px 30px; background-color: rgb(184, 184, 184); border: transparent; color: white;}
+    .button button:nth-of-type(2){padding: 10px 30px; background-color: tomato; border: transparent; color: white;}
+    .button button:nth-of-type(3){padding: 10px; background-color: rgb(184, 184, 184); border: transparent; color: white;}
+
+    .ect{width: 100%; height: 300px; }
+    .ectbox{width: 1100px; height: 100%;  margin: 0 auto; display: flex; flex-wrap: wrap; border-top: 2px solid #eee;}
+    .ectbox1{width: 5%; height: 100%; position: relative;}
+    .ectbox1 span{font-size: 70px; position: absolute; top: 35%;}
+    .ectbox2{width: 90%; height: 100%;  overflow: hidden;}
+    .ectbox21{width: 200%; height: 90%;  display: flex; flex-direction: row; justify-content: space-around; }
+    .ectbox2 li{width: 20%; height: 100%;  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; text-align: center;}
+    .ectbox2 li img{ width: 60%; height: 60%; }
+    .ectbox2 li h3{width: 100%; height: 10%; font-size: 12px;} 
+    .ectbox2 li h6{width: 100%; height: 10%; font-size: 10px;}
+    .ectbox2 li p{width: 100%; height: 10%; font-size: 10px;}
+    .ectbox2 li p a{color: black;}
+    .ectbox3{width: 5%; height: 100%;  position: relative;}
+    .ectbox3 span{font-size: 70px; position: absolute; top: 35%;}
+
+    .selectbox{width: 100%; height: 200px; }
+    .selectboxinbox{width: 1100px; height: 100%;  margin: 0 auto; display: flex; flex-wrap: wrap; align-content: center;}
+    .selectboxinbox1{width: 100%; height: 40%;  display: flex; flex-wrap: wrap; align-content: center; justify-content: center;}
+    .selectboxinbox1 li{display: inline-block; border: 1px solid #ddd; color: #666; padding: 10px 40px; background-color: #e9e9e9;}
+    
+
+    .author{width: 100%; height: 300px; }
+    .authorbox{width: 1100px; height: 100%; margin: 0 auto;}
+    .authorbox1{width: 100%; height: 20%; 
+    display: flex; flex-wrap: wrap; align-content: center; border-bottom: 2px solid #eee;}
+    .authorbox2{width: 100%; height: 80%; }
+    .authorbox2 hr{color: #eee;}
+    .authorbox2 h3{font-size: 20px; color: #666; padding: 20px 50ox 0px 50px;}
+    .authorbox2 p{ font-size: 15px; color: #666;}
+ 
+    .bookintro{width: 100%; height: 300px; }
+    .bookintrobox{width: 1100px; height: 100%;margin: 0 auto;}
+    .bookintrobox1{width: 100%; height: 20%; 
+    display: flex; flex-wrap: wrap; align-content: center; border-bottom: 2px solid #eee;}
+    .bookintrobox2{width: 100%; height: 80%; }
+    .bookintrobox2 h3{font-size: 20px; color: #666; padding: 20px 50ox 0px 50px;}
+    .bookintrobox2 p{ font-size: 15px; color: #666;}
+
+    .productintro{width: 100%; height: 500px; }
+    .productintrobox{width: 1100px; height: 100%;  margin: 0 auto;}
+    .productintrobox1{width: 100%; height: 20%; 
+    display: flex; flex-wrap: wrap; align-content: center; border-bottom: 2px solid #eee;}
+    .productintrobox2{width: 100%; height: 80%; }
+    .productintrobox2 h3{font-size: 20px; color: #666; padding: 20px 50ox 0px 50px;}
+    .productintrobox2 h5{font-size: 15px; color: #666; }
+    .productintrobox2 p{ font-size: 15px; color: #666;}
+
+    .selectbox2{width: 100%; height: 200px; }
+    .selectbox2inbox{width: 1100px; height: 100%; margin: 0 auto; }
+    .selectbox2text{width: 100%; height: 15%; }
+    .selectbox2table{width: 100%; height: 75%; border: 1px solid #eee; font-size: 12px;}
+    .selectbox2table th{border-bottom: 1px solid #eee; border-right: 1px solid #eee; background-color: #f9f9f9;}
+    .selectbox2table td{border-bottom: 1px solid #eee;}
+
+
+
+    footer{width: 100%; height: 200px; background-color: rgb(238, 238, 238);}
+    .footerbox{width: 1100px; height: 100%; margin: 0 auto; display: flex; flex-wrap: wrap;}
+    .footerbox1{width: 100%; height: 10%;}
+    .footerbox li{display: inline-block; font-size: 12px;}
+    .footerbox li a{color: #a9a9a9;}
+    .footerbox2{width: 100%; height: 60%;  display: flex; flex-wrap: wrap; justify-content: space-around; align-content: center;}
+    .footerbox21{width: 33%; height: 100%; text-align: center; display: flex; flex-wrap: wrap; align-content: center;}
+    .footerbox21 h5{font-size: 15px; width: 100%;}
+    .footerbox21 p{font-size: 12px; width: 100%; color: #a9a9a9;}
+    .footerbox3{width: 100%; height: 30%; }
+    .footerbox3 p{font-size: 12px; color: #a9a9a9;}
+    .footerbox3 span{color: black;}
+
+</style>
+
+</head>
+<body>
+    <div class="wrap">
+        <div class="login">
+            <div class="loginbox">
+                <ul class="loginbox1">
+                    <li><a href="#">홈</a></li>
+                    <li><a href="#">도서</a></li>
+                    <li><a href="#">티켓</a></li>
+                    <li><a href="#">투어</a></li>
+                    <li><a href="#">아이마켓</a></li>
+                </ul>
+                <ul class="loginbox2">
+                    <li><a href="#">로그인</a></li>
+                    <li><a href="#">회원가입</a></li>
+                    <li><a href="#">북카트</a></li>
+                    <li class="mypage"><a href="#">마이페이지</a>
+                        <ul class="mypageinbox">
+                            <li><a href="#">주문/배송조회</a></li>
+                            <li><a href="#">찜리스트</a></li>
+                            <li><a href="#">할인쿠폰 내역</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">북피니언</a></li>
+                    <li><a href="#">고객센터</a></li>
+                    <li><a href="#">모바일APP</a></li>
+                </ul>
+
+            </div>
+        </div>
+        <div class="logo">
+            <div class="logobox">
+                <div class="logoimg"><img src="img/logo.JPG" alt="logo"></div>
+                <div class="logosearch">
+                    <input type="text" class="logosearch2" placeholder="가을,독서의 계절" autofocus required >
+                </div>
+                <div class="logoex"><img src="img/bookevent.jpg" alt="event"></div>
+
+            </div>
+        </div>
+        <div class="menu">
+            <div class="menubox">
+                <ul class="menubox1">
+                    <li><a href="#">전체 카테고리</a></li>
+                    <li><a href="#">베스트셀러</a></li>
+                    <li><a href="#">미디어추천</a></li>
+                    <li><a href="#">신간</a></li>
+                    <li><a href="#">이벤트</a></li>
+                </ul>
+                <ul class="menubox2">
+                    <li><a href="#">국내</a></li>
+                    <li><a href="#">외국</a></li>
+                    <li><a href="#">ebook</a></li>
+                    <li><a href="#">중고</a></li>
+                    <li><a href="#">음반</a></li>
+                    <li><a href="#">DVD</a></li>
+                    <li><a href="#">북DB</a></li>
+                </ul>
+            </div>
+        </div>
+
+    <div class="menuline">
+        <ul class="menulineinbox">
+            
+                <li><a href="main.html">홈</a></li>
+                <li>&#62;</li>
+                <li class="menuline1"><a href="#">국내도서</a>
+                  <ul class="menuline2">
+                    <li><a href="#">국내도서</a></li>
+                    <li><a href="#">외국도서</a></li>
+                    <li><a href="#">eBook</a></li>
+                    <li><a href="#">중고도서</a></li>
+                  </ul>
+                </li>
+                <li>&#62;</li>
+                <li><a href="#">레시피/요리</a></li>
+                <li>&#62;</li>
+                <li><a href="#">식습관</a></li>
+                <li>&#62;</li>
+                <li><a href="#">채식</a></li>
+              
+            </ul>
+            </div>
+
+        <div class="intro">
+            <div class="introbox">
+                <div class="introbox1"></div>
+                <div class="introbox2">
+                    <div class="introbox21"></div>
+                    <div class="introbox22">
+                        <table>
+                            <tr>
+                              <td>판매가</td>
+                              <td class="price" style="font-weight:bold;"></td>
+                            </tr>
+                            <tr>
+                              <td>적립금혜택</td>
+                              <td>750P (5%적립)</td>
+                            </tr>
+                            <tr>
+                              <td>할인혜택</td>
+                              <td>카드/간편결제 할인&nbsp;&nbsp;|&nbsp;&nbsp;무이자 할부</td>
+                            </tr>
+                            <tr>
+                              <td>추가혜택</td>
+                              <td style="color:red; font-weight:bold;">6천원 제휴 할인쿠폰 받기&nbsp;&nbsp;|&nbsp;&nbsp;SKT전용 6천원 할인쿠폰&nbsp;&nbsp;|&nbsp;&nbsp;3천원 할인쿠폰</td>
+                            </tr>
+                            <tr>
+                              <td colspan="2" class="month">이달의 혜택 모음 <span>도서상품권 혜택 받기</span></td>
+                            </tr>
+                            <tr>
+                              <td>배송정보</td>
+                              <td>무료배송&nbsp;&nbsp;|&nbsp;&nbsp;해외배송가능&nbsp;&nbsp;|&nbsp;&nbsp;배송지연보상&nbsp;&nbsp;|&nbsp;&nbsp;서울시 강남구 삼성로 512</td>
+                            </tr>
+                            <tr>
+                              <td>수량</td>
+                              <td>
+                              <select name="select" id="select" >
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                              </select>
+                              </td>
+                            </tr>
+                           
+                            <tr>
+                              <td colspan="2" class="button">
+                                <button>북카트 담기</button>
+                                <button>바로 구매</button>
+                                <button>♡</button>
+                              </td>
+                            </tr>
+                          </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ect">
+            <div class="ectbox">
+                <div class="ectbox1">
+                    <span class="prev">&#60;</span>
+                </div>
+                <div class="ectbox2">
+                    <ul class="ectbox21">
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                        <li class="ectli"></li>
+                    </ul>
+                </div>
+                <div class="ectbox3">
+                    <span class="next">&#62;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="selectbox">
+            <div class="selectboxinbox">
+                <ul class="selectboxinbox1">
+                    <li>책정보</li>
+                    <li>이벤트/기획전</li>
+                    <li>추천도서</li>
+                    <li>기대평/리뷰</li>
+                    <li>교환/환불/배송</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="author">
+            <div class="authorbox">
+                <div class="authorbox1">
+                    <h2>저자</h2>
+                </div>
+                <div class="authorbox2"></div>
+            </div>
+        </div>
+
+        <div class="bookintro">
+            <div class="bookintrobox">
+                <div class="bookintrobox1">
+                    <h2>책소개</h2>
+                </div>
+                <div class="bookintrobox2"></div>
+            </div>
+        </div>
+
+        <div class="productintro">
+            <div class="productintrobox">
+                <div class="productintrobox1"><h2>출판사 서평</h2></div>
+                <div class="productintrobox2"></div>
+            </div>
+        </div>
+
+        <div class="selectbox2">
+            <div class="selectbox2inbox">
+                <div class="selectbox2text">
+                    <h3>상품정보제공고시</h3>
+                </div>
+                
+                <table class="selectbox2table">
+                    <tr>
+                        <th>출간일</th>
+                        <td>2017년 08월 28일</td>
+                    </tr>
+                    <tr>
+                        <th>쪽수,무게,크기</th>
+                        <td>264쪽 | 420g | 148*210*16mm</td>
+                    </tr>
+                    <tr>
+                        <th>ISBN13</th>
+                        <td>9791187330035</td>
+                    </tr>
+        
+                    <tr>
+                        <th>ISBN10</th>
+                        <td>1187330035</td>
+                    </tr>
+        
+                </table>
+            </div>
+        </div>
+       
+        <footer>
+            <div class="footerbox">
+                <ul class="footerbox1">
+                    <li class="none"><a href="#">개인정보처리방침</a></li>
+                    <li>|</li>
+                    <li><a href="#">청소년보호정책</a></li>
+                    <li>|</li>
+                    <li><a href="#">이용약관</a></li>
+                    <li>|</li>
+                    <li><a href="#">IR</a></li>
+                    <li>|</li>
+                    <li><a href="#">회사소개</a></li>
+                    <li>|</li>
+                    <li><a href="#">채용공고</a></li>
+                    <li>|</li>
+                    <li><a href="#">우수고객제도</a></li>
+                    <li>|</li>
+                    <li><a href="#">수익분배프로그램</a></li>
+                    <li>|</li>
+                    <li><a href="#">신규출판사</a></li>
+                    <li>|</li>
+                    <li><a href="#">광고안내</a></li>
+                    <li>|</li>
+                    <li><a href="#">판매자매니저</a></li>
+                </ul>
+                
+                <div class="footerbox2">
+                    <div class="footerbox21">
+                    <h5>인터파크</h5>
+                    <p>·서울특별시 강남구 삼성로 512 삼성동빌딩 10층(삼성동)</p>
+                    <p>·대표이사 MG</p>
+                    <p>·사업자등록번호 220-81-47821 ㅣ 통신판매업신고 2015-서울강남-01050</p>
+                    </div>
+                    <div class="footerbox21">
+                    <h5>고객센터</h5>
+                    <p>·전화 1577-2555</p>
+                    <p>·팩스 02-6924-9050</p>
+                    <p>·개인정보보유기간 : 회원탈퇴시까지</p>
+                    <p>·개인정보보호책임자 : MG</p>
+                    </div>
+                    <div class="footerbox21">
+                    <h5>구매안전 서비스</h5>
+                    <p>·고객님은 안전거래를 위해 현금으로 5만원 이상 결제시 구매자가 보호를 받을 수 있는 구매안전 서비스를(쇼핑몰보증보험) 이용하실수 있습니다.</p>
+                    </div>
+                 </div>
+                
+                <div class="footerbox3">
+                    <p><span>인터파크도서에 등록된 중고책 오픈마켓 상품은 그 내용과 책임이 모두 판매자에게 있으며, 인터파크도서는 해당상품과 내용에 대해 책임지지 않습니다.</span><br>Copyright ⓒ INTERPARK Corporation All rights reserved.</p>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+    <script>
+
+        $(function(){
+            $(".mypage").hover(function(){
+                $(".mypageinbox").slideDown();
+            },function(){
+                $(".mypageinbox").slideUp();
+            });
+        });
+
+        $(function(){
+            $(".menuline1").hover(function(){
+                $(".menuline2").slideDown();
+            },function(){
+                $(".menuline2").slideUp();
+            });
+        });
+
+        
+        $.ajax({
+            method: "GET",
+            url: "https://dapi.kakao.com/v3/search/book?target=title",
+            data: {query: "채식"},
+            headers:{Authorization: "KakaoAK 0ba2fdd81bd8afbf54290834d372f2d8"}
+        })
+            .done(function (msg) {
+                
+                $(".introbox1").append("<h1>" + msg.documents[0].title + "</h1>");
+                
+            });
+
+            $.ajax({
+            method: "GET",
+            url: "https://dapi.kakao.com/v3/search/book?target=title",
+            data: {query: "채식"},
+            headers:{Authorization: "KakaoAK 0ba2fdd81bd8afbf54290834d372f2d8"}
+        })
+            .done(function (msg) {
+                $(".introbox21").append("<img src='" + msg.documents[0].thumbnail + "'/>");
+              
+                
+            });
+            
+
+            $.ajax({
+            method: "GET",
+            url: "https://dapi.kakao.com/v3/search/book?target=title",
+            data: {query: "채식"},
+            headers:{Authorization: "KakaoAK 0ba2fdd81bd8afbf54290834d372f2d8"}
+        })
+            .done(function (msg) {
+                
+                $(".price").append("<h3>" + msg.documents[0].price + "</h3>");
+                
+            });
+
+            $.ajax({
+            method: "GET",
+            url: "https://dapi.kakao.com/v3/search/book?target=title",
+            data: { query: "채식" },
+            headers: { Authorization: "KakaoAK 0ba2fdd81bd8afbf54290834d372f2d8" }
+        })
+            .done(function (msg) {
+
+                
+                var divs = document.getElementsByClassName('ectli');
+
+                for (var i = 0; i < divs.length; i++) {
+
+                    $(".ectli").eq(i).append("<img src='" + msg.documents[i].thumbnail + "'/>");
+                    $(".ectli").eq(i).append("<h3>" + msg.documents[i].title + "</h3>");
+                    $(".ectli").eq(i).append("<h6>" + msg.documents[i].price + "원</h6>");
+
+
+                    var str = msg.documents[i].contents;
+                    var str2 = str.substring(0, 20);
+
+                    $(".ectli").eq(i).append("<p>" + '<a href="sub_book13.html">' + str2 + "</a>" + "</p>");
+                   
+
+                }
+            });
+
+            $('.prev').click(function(){
+            $('.ectbox21 li:last').prependTo('.ectbox21');
+            $('.ectbox21').css('margin-left',-250);
+            $('.ectbox21').animate({marginLeft:0},800);
+        });
+
+        $('.next').click(function(){
+            $('.ectbox21').animate({marginLeft:-250},800,function(){
+                $('.ectbox21 li:first').appendTo('.ectbox21');
+                $('.ectbox21').css({marginLeft:0});
+            });    
+        });
+
+        $(function(){
+        $.get("./sub_txt/txt2.txt", function(data) {
+          $(".authorbox2").html(data);
+        })     
+     });
+
+     $(function(){
+        $.get("./sub_txt/txt3.txt", function(data) {
+          $(".bookintrobox2").html(data);
+        })     
+     });
+
+     $(function(){
+        $.get("./sub_txt/txt1.txt", function(data) {
+          $(".productintrobox2").html(data);
+        })     
+     });
+
+     $(function(){
+         $(".selectboxinbox1 li:nth-of-type(1)").css("background-color","#a2abb0");
+         $(".selectbox2table th:last").css("border-bottom","transparent");
+         $(".selectbox2table td:last").css("border-bottom","transparent");
+     });
+            
+       
+
+</script>
+
+
+</body>
+</html>
